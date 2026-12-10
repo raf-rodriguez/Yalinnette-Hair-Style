@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.db import IntegrityError, transaction
 from django.db.models import Count, F, OuterRef, Q, Subquery, Sum, Value
-from django.db.models.functions import Coalesce, Lower
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, status
@@ -14,6 +14,7 @@ from rest_framework.views import APIView
 from apps.audit.services import audit, diff
 from apps.common.exceptions import DomainError
 from apps.common.images import process_image
+from apps.common.ordering import alphabetical
 from apps.common.permissions import IsStaffRole
 
 from .models import Category, Product, ProductDailyStat, ProductImage
@@ -53,7 +54,7 @@ def best_sellers(qs, since, limit=8):
         qs.annotate(units=Coalesce(Sum("order_items__quantity", filter=Q(
             order_items__order__payment_status__in=PAID_STATES, order_items__order__paid_at__gte=since)), Value(0)))
         .filter(units__gt=0)
-        .order_by("-units", Lower("name"))[:limit]
+        .order_by("-units", alphabetical())[:limit]
     )
 
 
@@ -77,7 +78,7 @@ def popular(qs, since, limit=8):
         )
         .annotate(score=F("v") + 3 * F("r") + 5 * F("s"))
         .filter(score__gt=0)
-        .order_by("-score", Lower("name"))[:limit]
+        .order_by("-score", alphabetical())[:limit]
     )
 
 
@@ -103,7 +104,7 @@ class PublicProductListView(generics.ListAPIView):
         category = self.request.query_params.get("category")
         if category:
             qs = qs.filter(category__slug=category)
-        return qs.order_by(Lower("name"), "pk")
+        return qs.order_by(alphabetical(), "pk")
 
 
 class PublicProductDetailView(APIView):
@@ -158,7 +159,7 @@ class AdminCategoryListCreateView(generics.ListCreateAPIView):
             qs = qs.filter(Q(name__icontains=term) | Q(description__icontains=term))
         if self.request.query_params.get("status") in ("active", "inactive"):
             qs = qs.filter(is_active=self.request.query_params["status"] == "active")
-        return qs.order_by("sort_order", "name")
+        return qs.order_by("sort_order", alphabetical())
 
     def perform_create(self, serializer):
         obj = serializer.save()
@@ -223,7 +224,7 @@ class AdminProductListCreateView(generics.ListCreateAPIView):
                            inventory__on_hand__lte=F("inventory__reserved") + F("inventory__min_stock"))
         elif stock == "available":
             qs = qs.filter(inventory__on_hand__gt=F("inventory__reserved"))
-        return qs.order_by(Lower("name"), "pk")
+        return qs.order_by(alphabetical(), "pk")
 
     def perform_create(self, serializer):
         obj = serializer.save()

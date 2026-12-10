@@ -6,6 +6,9 @@
 - Iniciar sesión de nuevo sobre una sesión abierta (cuenta con MFA) ya no falla con "El intento de acceso venció".
 - Menú lateral: no alarga la página y cabe completo en ventanas bajas.
 - Estados en español en Inventario y Clientas; encabezados de la tabla de órdenes.
+- Orden alfabético con acentos igual en cualquier servidor.
+- Versión válida del escáner de imágenes en la automatización de GitHub.
+- Un reembolso completo anota la cancelación de la entrega en el historial; los detalles de la orden ya no se recortan en pantallas angostas.
 
 ### Cambiado
 - Categorías y productos de ejemplo en español.

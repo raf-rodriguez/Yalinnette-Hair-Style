@@ -27,6 +27,7 @@ from apps.accounts.models import User
 from apps.catalog.models import Product
 from apps.common.exceptions import DomainError
 from apps.common.money import ZERO, q
+from apps.common.ordering import alphabetical
 from apps.common.permissions import Roles
 from apps.expenses.models import Expense
 from apps.inventory.models import InventoryMovement
@@ -256,7 +257,7 @@ def dashboard(params) -> dict:
     sales = list(product_sales(p))
     top = sorted(sales, key=lambda r: (-r["units"], r["product_name"]))[:10]
     sold_ids = {r["product_id"]: r["units"] for r in sales}
-    published = Product.objects.filter(status=Product.Status.PUBLISHED).order_by("name")
+    published = Product.objects.filter(status=Product.Status.PUBLISHED).order_by(alphabetical())
     bottom = sorted(({"product_name": x.name, "sku": x.sku, "units": sold_ids.get(x.pk, 0)} for x in published),
                     key=lambda r: (r["units"], r["product_name"]))[:10]
     pop = popular(Product.objects.filter(status=Product.Status.PUBLISHED), p.start, limit=10)

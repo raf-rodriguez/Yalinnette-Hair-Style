@@ -8,6 +8,7 @@ from django.db.models import Count, Q, Sum
 from apps.accounts.models import User
 from apps.catalog.models import Product
 from apps.common.money import ZERO, q
+from apps.common.ordering import alphabetical
 from apps.common.permissions import Roles
 from apps.expenses.models import Expense
 from apps.inventory.models import InventoryMovement
@@ -168,7 +169,7 @@ def r_inv_out(p, f):
 
 
 def _stock_rows(f, predicate=None):
-    qs = Product.objects.exclude(status=Product.Status.ARCHIVED).select_related("category", "inventory").order_by("name")
+    qs = Product.objects.exclude(status=Product.Status.ARCHIVED).select_related("category", "inventory").order_by(alphabetical())
     if f.get("category"):
         qs = qs.filter(category_id=f["category"])
     if f.get("sku"):

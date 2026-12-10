@@ -2,7 +2,6 @@
 from decimal import Decimal
 
 from django.db.models import DecimalField, ExpressionWrapper, F, Q, Sum
-from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, serializers
 from rest_framework.response import Response
@@ -11,6 +10,7 @@ from rest_framework.views import APIView
 from apps.audit.services import audit
 from apps.catalog.models import Product
 from apps.catalog.serializers import availability_of
+from apps.common.ordering import alphabetical
 from apps.common.permissions import IsStaffRole
 
 from . import services
@@ -36,7 +36,7 @@ def inventory_queryset(params):
         qs = qs.annotate(av=avail).filter(av__gt=0, av__lte=F("inventory__min_stock"))
     elif state == "blocked":
         qs = qs.filter(status=Product.Status.BLOCKED)
-    return qs.order_by(Lower("name"), "pk")
+    return qs.order_by(alphabetical(), "pk")
 
 
 def inventory_row(p) -> dict:

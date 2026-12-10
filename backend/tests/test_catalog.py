@@ -25,6 +25,13 @@ class TestStorefront:
         both = api.get(f"/api/catalog/products/?category={category.slug}&search=argan").data
         assert both["count"] == 1
 
+    def test_accented_names_sort_with_their_plain_letter(self, api, category):
+        make_product(category, "Limpiador facial", "S1")
+        make_product(category, "Lápiz labial", "S2")
+        make_product(category, "Loción corporal", "S3")
+        names = [p["name"] for p in api.get("/api/catalog/products/").data["results"]]
+        assert names == ["Lápiz labial", "Limpiador facial", "Loción corporal"]  # same result on any server locale
+
     def test_public_card_never_exposes_cost(self, api, product):
         card = api.get("/api/catalog/products/").data["results"][0]
         detail = api.get(f"/api/catalog/products/{product.slug}/").data
