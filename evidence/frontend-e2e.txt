@@ -1,0 +1,27 @@
+
+Running 22 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /products (2.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /login (1.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /register (1.7s)
+  ✓   4 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /forgot-password (2.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /admin/login (2.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /terms (1.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/storefront.spec.ts:8:3 › public storefront › catalog lists products A→Z and out-of-stock items are grayscale with Request product (1.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/storefront.spec.ts:20:3 › public storefront › security headers are present (84ms)
+  ✓   9 [desktop-chromium] › tests/e2e/storefront.spec.ts:29:3 › public storefront › protected pages redirect anonymous visitors to sign in (1.7s)
+  ✓  10 [desktop-chromium] › tests/e2e/storefront.spec.ts:37:3 › authentication @auth › registration enforces the password policy on the client (1.3s)
+  ✓  11 [desktop-chromium] › tests/e2e/storefront.spec.ts:45:3 › authentication @auth › customer signs in, adds to cart and the header counter updates (2.4s)
+  ✓  12 [desktop-chromium] › tests/e2e/storefront.spec.ts:61:3 › authentication @auth › customer credentials are rejected on the admin portal (1.3s)
+  ✓  13 [desktop-chromium] › tests/e2e/storefront.spec.ts:71:3 › authentication @auth › administrator without MFA is forced to enrol before using the portal (2.7s)
+  ✓  14 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /products (3.0s)
+  ✓  15 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /login (2.1s)
+  ✓  16 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /register (1.8s)
+  ✓  17 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /forgot-password (1.8s)
+  ✓  18 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /admin/login (1.7s)
+  ✓  19 [mobile-chromium] › tests/e2e/a11y.spec.ts:6:3 › no WCAG A/AA violations on /terms (1.9s)
+  ✓  20 [mobile-chromium] › tests/e2e/storefront.spec.ts:8:3 › public storefront › catalog lists products A→Z and out-of-stock items are grayscale with Request product (1.2s)
+  ✓  21 [mobile-chromium] › tests/e2e/storefront.spec.ts:20:3 › public storefront › security headers are present (91ms)
+  ✓  22 [mobile-chromium] › tests/e2e/storefront.spec.ts:29:3 › public storefront › protected pages redirect anonymous visitors to sign in (1.7s)
+
+  22 passed (40.3s)

@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Verify your email
+
+Hi {{ first_name }}, please confirm your email address to activate your account. This link expires in 24 hours and can only be used once.
+
+Verify email: {{ link }}
+{% endautoescape %}

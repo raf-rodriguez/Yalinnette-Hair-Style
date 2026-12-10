@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Confirm your new email
+
+Hi {{ first_name }}, confirm this address to finish changing the email on your Yalinnette Beauty account.
+
+Confirm email: {{ link }}
+{% endautoescape %}

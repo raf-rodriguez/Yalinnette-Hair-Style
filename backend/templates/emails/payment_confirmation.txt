@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Payment confirmed
+
+Your payment of {{ total }} for order {{ order_number }} was confirmed. Your receipt is available in your account.
+
+View receipt: {{ frontend_url }}/orders/{{ order_id }}
+{% endautoescape %}

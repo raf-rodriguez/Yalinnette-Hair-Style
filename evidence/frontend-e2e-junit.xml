@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="22" failures="0" skipped="0" errors="0" time="40.25081000000001">
+<testsuite name="a11y.spec.ts" timestamp="2026-12-10T02:14:44.203Z" hostname="desktop-chromium" tests="6" failures="0" skipped="0" time="11.291" errors="0">
+<testcase name="no WCAG A/AA violations on /products" classname="a11y.spec.ts" time="2.302">
+</testcase>
+<testcase name="no WCAG A/AA violations on /login" classname="a11y.spec.ts" time="1.469">
+</testcase>
+<testcase name="no WCAG A/AA violations on /register" classname="a11y.spec.ts" time="1.723">
+</testcase>
+<testcase name="no WCAG A/AA violations on /forgot-password" classname="a11y.spec.ts" time="2.057">
+</testcase>
+<testcase name="no WCAG A/AA violations on /admin/login" classname="a11y.spec.ts" time="2.006">
+</testcase>
+<testcase name="no WCAG A/AA violations on /terms" classname="a11y.spec.ts" time="1.734">
+</testcase>
+</testsuite>
+<testsuite name="storefront.spec.ts" timestamp="2026-12-10T02:14:44.203Z" hostname="desktop-chromium" tests="7" failures="0" skipped="0" time="10.817" errors="0">
+<testcase name="public storefront › catalog lists products A→Z and out-of-stock items are grayscale with Request product" classname="storefront.spec.ts" time="1.366">
+</testcase>
+<testcase name="public storefront › security headers are present" classname="storefront.spec.ts" time="0.084">
+</testcase>
+<testcase name="public storefront › protected pages redirect anonymous visitors to sign in" classname="storefront.spec.ts" time="1.723">
+</testcase>
+<testcase name="authentication @auth › registration enforces the password policy on the client" classname="storefront.spec.ts" time="1.269">
+</testcase>
+<testcase name="authentication @auth › customer signs in, adds to cart and the header counter updates" classname="storefront.spec.ts" time="2.351">
+</testcase>
+<testcase name="authentication @auth › customer credentials are rejected on the admin portal" classname="storefront.spec.ts" time="1.326">
+</testcase>
+<testcase name="authentication @auth › administrator without MFA is forced to enrol before using the portal" classname="storefront.spec.ts" time="2.698">
+</testcase>
+</testsuite>
+<testsuite name="a11y.spec.ts" timestamp="2026-12-10T02:14:44.203Z" hostname="mobile-chromium" tests="6" failures="0" skipped="0" time="12.292" errors="0">
+<testcase name="no WCAG A/AA violations on /products" classname="a11y.spec.ts" time="3.041">
+</testcase>
+<testcase name="no WCAG A/AA violations on /login" classname="a11y.spec.ts" time="2.064">
+</testcase>
+<testcase name="no WCAG A/AA violations on /register" classname="a11y.spec.ts" time="1.838">
+</testcase>
+<testcase name="no WCAG A/AA violations on /forgot-password" classname="a11y.spec.ts" time="1.793">
+</testcase>
+<testcase name="no WCAG A/AA violations on /admin/login" classname="a11y.spec.ts" time="1.69">
+</testcase>
+<testcase name="no WCAG A/AA violations on /terms" classname="a11y.spec.ts" time="1.866">
+</testcase>
+</testsuite>
+<testsuite name="storefront.spec.ts" timestamp="2026-12-10T02:14:44.203Z" hostname="mobile-chromium" tests="3" failures="0" skipped="0" time="3.051" errors="0">
+<testcase name="public storefront › catalog lists products A→Z and out-of-stock items are grayscale with Request product" classname="storefront.spec.ts" time="1.226">
+</testcase>
+<testcase name="public storefront › security headers are present" classname="storefront.spec.ts" time="0.091">
+</testcase>
+<testcase name="public storefront › protected pages redirect anonymous visitors to sign in" classname="storefront.spec.ts" time="1.734">
+</testcase>
+</testsuite>
+</testsuites>

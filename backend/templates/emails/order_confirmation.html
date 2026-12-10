@@ -1,0 +1,4 @@
+{% autoescape on %}<h1 style="font-family:Georgia,serif;font-weight:normal;color:#65483E;font-size:22px;margin:0 0 16px;">Recibimos tu orden {{ order_number }}</h1>
+<p>¡Gracias, {{ first_name }}! Recibimos tu orden por <strong>{{ total }}</strong>. Te avisaremos por correo tan pronto se confirme el pago.</p>
+<p style="margin:28px 0;"><a href="{{ frontend_url }}/orders/{{ order_id }}" style="background:#65483E;color:#FFFFFF;text-decoration:none;padding:12px 24px;border-radius:8px;display:inline-block;">Ver orden</a></p>
+{% endautoescape %}

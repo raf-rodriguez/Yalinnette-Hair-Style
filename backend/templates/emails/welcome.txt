@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Welcome, {{ first_name }}!
+
+Your Yalinnette Beauty account is ready. Discover our hair care, skin care and beauty essentials.
+
+Shop now: {{ frontend_url }}/products
+{% endautoescape %}

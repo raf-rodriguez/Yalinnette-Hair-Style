@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+{{ product_name }} is back
+
+Good news, {{ first_name }}! {{ product_name }}, which you requested, is available again. Availability is limited.
+
+View product: {{ frontend_url }}/products/{{ product_slug }}
+{% endautoescape %}

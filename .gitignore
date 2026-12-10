@@ -1,7 +1,36 @@
-node_modules
+# Secrets — never commit
 .env
+.env.*
+!.env.example
+**/var/
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/staticfiles/
+backend/media/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editors
 .DS_Store
+.idea/
+.vscode/
+coverage
 dist
 build
-.next
-coverage

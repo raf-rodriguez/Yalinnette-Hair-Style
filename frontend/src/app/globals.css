@@ -1,80 +1,85 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
+/* ─── Yalinnette Beauty design tokens (single source of truth) ───────────── */
 :root {
-  --color-rose: #F9E4E4;
-  --color-gold: #D4A574;
-  --color-gold-dark: #B8856A;
-  --color-cream: #FDF8F6;
-  --color-brown: #8B7355;
+  --yb-champagne: #f5e9e4;
+  --yb-nude: #d8b4a6;
+  --yb-gold: #a47e65; /* fills, borders, focus rings — 3.6:1 on white: not for text */
+  --yb-gold-ink: #7e5c46; /* gold for text and icons: ≥5:1 on white, cream and champagne (WCAG AA) */
+  --yb-brown: #65483e;
+  --yb-dark: #49342b;
+  --yb-white: #ffffff;
+  --yb-cream: #faf7f4;
+  --yb-gray: #9ca3af;
+  --yb-green: #15803d;
+  --yb-red: #b91c1c;
+
+  --background: var(--yb-cream);
+  --surface: var(--yb-white);
+  --foreground: var(--yb-dark);
+  --muted: #7a6158; /* brown tint with ≥4.5:1 contrast on cream */
+  --border: #ead9d1;
+  --ring: var(--yb-gold);
+  --radius: 0.75rem;
 }
 
+@theme inline {
+  --color-champagne: var(--yb-champagne);
+  --color-nude: var(--yb-nude);
+  --color-gold: var(--yb-gold);
+  --color-goldink: var(--yb-gold-ink);
+  --color-brown: var(--yb-brown);
+  --color-dark: var(--yb-dark);
+  --color-cream: var(--yb-cream);
+  --color-soldout: var(--yb-gray);
+  --color-success: var(--yb-green);
+  --color-danger: var(--yb-red);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-lg: var(--radius);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-sheet-in: sheet-in 0.25s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background-color: var(--color-cream);
-  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11) */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+.skeleton {
+  background: linear-gradient(90deg, #f1e4de 0px, #faf3ef 120px, #f1e4de 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
 }
 
-.font-display {
-  font-family: 'Playfair Display', serif;
-}
+.img-soldout { filter: grayscale(100%); opacity: 0.75; }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #D4A574;
-  border-radius: 3px;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out;
-}
-
-/* Slot button hover effect */
-.slot-btn:hover {
-  transform: translateY(-1px);
-}
-
-/* Admin sidebar transition */
-.sidebar-transition {
-  transition: all 0.3s ease;
-}
-
-/* WhatsApp pulse animation */
-@keyframes pulse-green {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
-  }
-
-  50% {
-    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
-  }
-}
-
-.whatsapp-pulse {
-  animation: pulse-green 2.5s infinite;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

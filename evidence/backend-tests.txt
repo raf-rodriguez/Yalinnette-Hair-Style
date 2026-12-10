@@ -1,0 +1,160 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.20, settings: config.settings.test (from ini)
+rootdir: backend
+configfile: pytest.ini
+plugins: cov-7.1.0, platformdirs-4.14.9, django-4.14.0
+collected 154 items
+
+tests/test_admin_modules.py ...................                          [ 12%]
+tests/test_auth.py ....................................                  [ 35%]
+tests/test_catalog.py ..............                                     [ 44%]
+tests/test_commerce.py ...........................                       [ 62%]
+tests/test_security.py ................................................. [ 94%]
+........                                                                 [ 99%]
+tests/test_commerce.py .                                                 [100%]
+
+- generated xml file: evidence/backend-junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.6-final-0 _______________
+
+Name                                                                        Stmts   Miss  Cover
+-----------------------------------------------------------------------------------------------
+apps/__init__.py                                                                0      0   100%
+apps/accounts/__init__.py                                                       0      0   100%
+apps/accounts/admin_views.py                                                  129     23    82%
+apps/accounts/apps.py                                                           5      0   100%
+apps/accounts/management/__init__.py                                            0      0   100%
+apps/accounts/management/commands/__init__.py                                   0      0   100%
+apps/accounts/management/commands/create_e2e_users.py                          24     24     0%
+apps/accounts/management/commands/create_superadmin.py                         30     30     0%
+apps/accounts/middleware.py                                                    18      2    89%
+apps/accounts/migrations/0001_initial.py                                       11      0   100%
+apps/accounts/migrations/0002_alter_address_kind_alter_user_role.py             4      0   100%
+apps/accounts/migrations/__init__.py                                            0      0   100%
+apps/accounts/models.py                                                       134      5    96%
+apps/accounts/serializers.py                                                  138     28    80%
+apps/accounts/services.py                                                      69      5    93%
+apps/accounts/validators.py                                                    55     17    69%
+apps/accounts/views.py                                                        396    128    68%
+apps/audit/__init__.py                                                          0      0   100%
+apps/audit/apps.py                                                              5      0   100%
+apps/audit/migrations/0001_initial.py                                           8      0   100%
+apps/audit/migrations/0002_append_only_trigger.py                               6      0   100%
+apps/audit/migrations/__init__.py                                               0      0   100%
+apps/audit/models.py                                                           25      1    96%
+apps/audit/services.py                                                         34      1    97%
+apps/audit/views.py                                                            28      7    75%
+apps/cart/__init__.py                                                           0      0   100%
+apps/cart/apps.py                                                               5      0   100%
+apps/cart/migrations/0001_initial.py                                            7      0   100%
+apps/cart/migrations/__init__.py                                                0      0   100%
+apps/cart/models.py                                                            13      0   100%
+apps/cart/views.py                                                             62      3    95%
+apps/catalog/__init__.py                                                        0      0   100%
+apps/catalog/apps.py                                                            5      0   100%
+apps/catalog/management/__init__.py                                             0      0   100%
+apps/catalog/management/commands/__init__.py                                    0      0   100%
+apps/catalog/management/commands/seed_dev_catalog.py                           40     40     0%
+apps/catalog/migrations/0001_initial.py                                         9      0   100%
+apps/catalog/migrations/0002_alter_product_status.py                            4      0   100%
+apps/catalog/migrations/__init__.py                                             0      0   100%
+apps/catalog/models.py                                                         79      4    95%
+apps/catalog/serializers.py                                                   115      5    96%
+apps/catalog/views.py                                                         225     38    83%
+apps/commerce/__init__.py                                                       0      0   100%
+apps/commerce/apps.py                                                           5      0   100%
+apps/commerce/migrations/0001_initial.py                                        7      0   100%
+apps/commerce/migrations/0002_alter_storesettings_pickup_instructions.py        4      0   100%
+apps/commerce/migrations/__init__.py                                            0      0   100%
+apps/commerce/models.py                                                        24      0   100%
+apps/commerce/views.py                                                         35      2    94%
+apps/common/__init__.py                                                         0      0   100%
+apps/common/apps.py                                                             5      0   100%
+apps/common/authentication.py                                                   9      0   100%
+apps/common/context.py                                                          2      0   100%
+apps/common/crypto.py                                                           8      0   100%
+apps/common/exceptions.py                                                      27      3    89%
+apps/common/images.py                                                          47      5    89%
+apps/common/logging.py                                                          6      0   100%
+apps/common/middleware.py                                                      45      4    91%
+apps/common/migrations/__init__.py                                              0      0   100%
+apps/common/models.py                                                           6      0   100%
+apps/common/money.py                                                           11      1    91%
+apps/common/pagination.py                                                       5      0   100%
+apps/common/pdf.py                                                             62      0   100%
+apps/common/permissions.py                                                     36      1    97%
+apps/common/request.py                                                         11      4    64%
+apps/common/xlsx.py                                                             5      0   100%
+apps/expenses/__init__.py                                                       0      0   100%
+apps/expenses/apps.py                                                           5      0   100%
+apps/expenses/migrations/0001_initial.py                                        8      0   100%
+apps/expenses/migrations/0002_alter_expense_category.py                         4      0   100%
+apps/expenses/migrations/__init__.py                                            0      0   100%
+apps/expenses/models.py                                                        31      0   100%
+apps/expenses/views.py                                                         92      9    90%
+apps/inventory/__init__.py                                                      0      0   100%
+apps/inventory/apps.py                                                          5      0   100%
+apps/inventory/migrations/0001_initial.py                                       8      0   100%
+apps/inventory/migrations/0002_append_only_trigger.py                           6      0   100%
+apps/inventory/migrations/0003_alter_inventorymovement_type_and_more.py         4      0   100%
+apps/inventory/migrations/__init__.py                                           0      0   100%
+apps/inventory/models.py                                                       64      1    98%
+apps/inventory/services.py                                                     74      7    91%
+apps/inventory/views.py                                                       100     11    89%
+apps/notifications/__init__.py                                                  0      0   100%
+apps/notifications/apps.py                                                      5      0   100%
+apps/notifications/migrations/0001_initial.py                                   7      0   100%
+apps/notifications/migrations/0002_alter_notification_status.py                 4      0   100%
+apps/notifications/migrations/__init__.py                                       0      0   100%
+apps/notifications/models.py                                                   14      0   100%
+apps/notifications/services.py                                                 41      8    80%
+apps/orders/__init__.py                                                         0      0   100%
+apps/orders/apps.py                                                             5      0   100%
+apps/orders/management/__init__.py                                              0      0   100%
+apps/orders/management/commands/__init__.py                                     0      0   100%
+apps/orders/management/commands/expire_reservations.py                          7      7     0%
+apps/orders/migrations/0001_initial.py                                          8      0   100%
+apps/orders/migrations/0002_alter_order_delivery_method_and_more.py             4      0   100%
+apps/orders/migrations/__init__.py                                              0      0   100%
+apps/orders/models.py                                                          83      1    99%
+apps/orders/pricing.py                                                         56      5    91%
+apps/orders/receipts.py                                                        28      2    93%
+apps/orders/serializers.py                                                     48      1    98%
+apps/orders/services.py                                                       209     16    92%
+apps/orders/views.py                                                          152     42    72%
+apps/payments/__init__.py                                                       0      0   100%
+apps/payments/apps.py                                                           5      0   100%
+apps/payments/gateway.py                                                       52     18    65%
+apps/payments/migrations/0001_initial.py                                        7      0   100%
+apps/payments/migrations/0002_alter_payment_status_alter_refund_status.py       4      0   100%
+apps/payments/migrations/__init__.py                                            0      0   100%
+apps/payments/models.py                                                        47      0   100%
+apps/payments/views.py                                                         55     29    47%
+apps/payments/webhooks.py                                                      97     40    59%
+apps/product_requests/__init__.py                                               0      0   100%
+apps/product_requests/apps.py                                                   5      0   100%
+apps/product_requests/migrations/0001_initial.py                                7      0   100%
+apps/product_requests/migrations/0002_alter_productrequest_status.py            4      0   100%
+apps/product_requests/migrations/__init__.py                                    0      0   100%
+apps/product_requests/models.py                                                20      0   100%
+apps/product_requests/services.py                                              20      2    90%
+apps/product_requests/views.py                                                102     19    81%
+apps/reports/__init__.py                                                        0      0   100%
+apps/reports/apps.py                                                            5      0   100%
+apps/reports/exports.py                                                       109      4    96%
+apps/reports/metrics.py                                                       169      5    97%
+apps/reports/migrations/__init__.py                                             0      0   100%
+apps/reports/registry.py                                                      207     18    91%
+apps/reports/views.py                                                          64      3    95%
+apps/security/__init__.py                                                       0      0   100%
+apps/security/apps.py                                                           5      0   100%
+apps/security/migrations/0001_initial.py                                        8      0   100%
+apps/security/migrations/0002_alter_mfacredential_name.py                       4      0   100%
+apps/security/migrations/__init__.py                                            0      0   100%
+apps/security/models.py                                                        33      0   100%
+apps/security/services.py                                                     110     17    85%
+apps/security/views.py                                                        111     45    59%
+-----------------------------------------------------------------------------------------------
+TOTAL                                                                        4365    691    84%
+============================= 154 passed in 15.31s =============================

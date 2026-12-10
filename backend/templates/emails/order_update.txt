@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Order {{ order_number }} update
+
+Your order status is now: {{ status }}.
+
+View order: {{ frontend_url }}/orders/{{ order_id }}
+{% endautoescape %}

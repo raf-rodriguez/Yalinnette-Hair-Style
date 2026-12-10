@@ -1,0 +1,4 @@
+{% autoescape on %}<h1 style="font-family:Georgia,serif;font-weight:normal;color:#65483E;font-size:22px;margin:0 0 16px;">{{ product_name }} ya llegó</h1>
+<p>¡Buenas noticias, {{ first_name }}! <strong>{{ product_name }}</strong>, que solicitaste, está disponible otra vez. Las cantidades son limitadas.</p>
+<p style="margin:28px 0;"><a href="{{ frontend_url }}/products/{{ product_slug }}" style="background:#65483E;color:#FFFFFF;text-decoration:none;padding:12px 24px;border-radius:8px;display:inline-block;">Ver producto</a></p>
+{% endautoescape %}

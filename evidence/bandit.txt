@@ -1,0 +1,74 @@
+[manager]	WARNING	Test in comment: fixed is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: https is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: URL is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: email is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: subject is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: email is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: subject is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: autoescaped is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: template is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: output is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:17
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:18
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:19
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:22
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:23
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:24
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:25
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:26
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:27
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:28
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:29
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:17
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:18
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:19
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:20
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:21
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:22
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:23
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:24
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:25
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:26
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:27
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:28
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps/notifications/services.py:29
+[tester]	WARNING	nosec encountered (B703), but no failed test on file apps/notifications/services.py:51
+[manager]	WARNING	Test in comment: throttle is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: scope is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:179
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:183
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:184
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:185
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:186
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:190
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:191
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:192
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:197
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:208
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:209
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:190
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:191
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:198
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:199
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:200
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:201
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:203
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:204
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:205
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:206
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:198
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:199
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:200
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:201
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:202
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:203
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:204
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:205
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:206
+[tester]	WARNING	nosec encountered (B105), but no failed test on file config/settings/base.py:208
+[manager]	WARNING	Test in comment: test is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: only is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: placeholder is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: test is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: only is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: placeholder is not a test name or id, ignoring

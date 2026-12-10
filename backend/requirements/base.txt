@@ -1,0 +1,16 @@
+# Yalinnette Beauty Commerce — backend runtime dependencies
+Django>=5.2.8,<5.3            # 5.2 LTS (supported until April 2028)
+djangorestframework>=3.16,<3.19
+drf-spectacular>=0.28,<0.31
+django-environ>=0.12,<0.15
+psycopg[binary]>=3.2,<3.4
+argon2-cffi>=23.1
+pyotp>=2.9,<3
+webauthn>=2.2,<4
+qrcode>=7.4,<9
+stripe>=12,<18
+reportlab>=4.2,<6
+openpyxl>=3.1,<3.2
+Pillow>=11,<14
+django-storages[s3]>=1.14,<1.15
+gunicorn>=23

@@ -1,147 +1,46 @@
-# 💅 Yalinnette Hair & style App
+# Yalinnette Beauty — *Your Beauty. Your Essence.*
 
-Sistema completo de reservas y tienda para salón de belleza profesional en Caguas, Puerto Rico.
+Plataforma de comercio electrónico de productos de belleza (Puerto Rico, USD) con dos portales:
 
-## Stack Tecnológico
+- **Yalinnette Beauty** — tienda para clientas: catálogo, carrito, checkout con Stripe, órdenes, solicitudes de productos agotados, perfil, direcciones, métodos de pago y centro de seguridad (passkeys, TOTP).
+- **Yalinnette Beauty Admin** (`/admin`) — órdenes, reembolsos, productos, categorías, inventario (ledger inmutable), solicitudes, clientas, gastos, 19 reportes con exportación PDF/XLSX, ajustes, usuarios, auditoría. MFA obligatoria.
 
-- **Backend:** Django 5.0 + Django REST Framework
-- **Frontend:** Next.js 14 + Tailwind CSS + Zustand
-- **Base de Datos:** SQLite (desarrollo) / PostgreSQL (producción)
-- **Pagos:** ATH Móvil + PayPal
-- **Notificaciones:** Twilio (WhatsApp)
+> Estado: **desarrollo verificado localmente; no autorizado para producción.** Ver `docs/FINAL_CERTIFICATION.md`.
 
-## Instalación Rápida
+## Stack
+Backend: Django 5.2 LTS · DRF · PostgreSQL 17 · Stripe · WebAuthn/TOTP · ReportLab · OpenPyXL
+Frontend: Next.js 16 · React 19 · TypeScript estricto · Tailwind v4 · Radix/shadcn · Zustand · React Hook Form + Zod · Recharts
+Calidad: pytest · Playwright + axe-core · ruff · bandit · pip-audit · npm audit · GitHub Actions
 
-### Backend (Django)
-
-```bash
-cd backend
-
-# Crear entorno virtual
-python -m venv venv
-source venv/bin/activate  # Mac/Linux
-venv\Scripts\activate      # Windows
-
-# Instalar dependencias
-pip install -r requirements.txt
-
-# Configurar variables de entorno
-cp .env.example .env
-# Edita .env con tus credenciales
-
-# Crear base de datos y migraciones
-python manage.py makemigrations
-python manage.py migrate
-
-# Crear superusuario para el admin de Django
-python manage.py createsuperuser
-
-# Iniciar servidor (puerto 8000)
-python manage.py runserver
-```
-
-### Frontend (Next.js)
+## Desarrollo local
+Requisitos: Python 3.12+, Node 22, PostgreSQL 17.
 
 ```bash
-cd frontend
-
-# Instalar dependencias
-npm install
-
-# Configurar variables de entorno
-cp .env.example .env.local
-# Edita .env.local si es necesario
-npm run dev
-# Iniciar servidor de desarrollo (puerto 3000)
-
+cp backend/.env.example backend/.env      # completa DJANGO_SECRET_KEY y FIELD_ENCRYPTION_KEY (comandos en el archivo)
+cp frontend/.env.example frontend/.env.local
+createdb yalinnette_beauty
+./scripts/02_backend_setup.sh
 ```
 
-### Cargar datos de ejemplo
-
-1. Con el backend corriendo, visita: http://localhost:3000
-2. Si no hay servicios, aparecerá un botón "Cargar datos de ejemplo"
-3. O llama directamente: `POST http://localhost:8000/api/seed/`
-
-## URLs
-
-| URL | Descripción |
-|-----|-------------|
-| http://localhost:3000 | Página principal del salón |
-| http://localhost:3000/booking | Reservar cita (paso a paso) |
-| http://localhost:3000/tienda | Tienda de productos |
-| http://localhost:3000/checkout | Checkout de productos |
-| http://localhost:3000/admin | Panel de administración |
-| http://localhost:8000/api/ | API REST (Django) |
-| http://localhost:8000/admin/ | Admin Django |
-
-## Panel de Administración
-
-### Secciones del Admin (/admin):
-- **Dashboard** – Estadísticas en tiempo real
-- **Citas** – Gestión completa con filtros, crear/editar/cancelar
-- **Servicios** – CRUD de servicios del salón
-- **Productos** – CRUD con control de stock
-- **Clientas** – Directorio con historial de citas y órdenes
-- **Órdenes** – Gestión de pedidos con confirmación de pago
-- **Reportes** – Gráficos de ingresos y estadísticas anuales
-
-## Funcionalidades
-
-### Para el Cliente
-- ✅ Reserva de citas sin necesidad de cuenta
-- ✅ Stepper intuitivo: Servicio → Fecha/Hora → Datos → Confirmación
-- ✅ Slots de disponibilidad en tiempo real
-- ✅ Código QR único por cita
-- ✅ Depósito de $5.00 vía ATH Móvil o PayPal
-- ✅ Tienda de productos con carrito
-- ✅ Checkout con ATH Móvil / PayPal
-
-### Para el Administrador
-- ✅ Dashboard con estadísticas
-- ✅ Gestión completa de citas
-- ✅ CRUD de servicios y productos
-- ✅ Historial de clientas
-- ✅ Control de órdenes y pagos
-- ✅ Reportes con gráficos (Recharts)
-- ✅ Bloqueo de agenda
-
-## API Endpoints
-
-```
-GET  /api/servicios/          – Lista servicios
-POST /api/servicios/          – Crear servicio
-GET  /api/citas/              – Lista citas (filtros: estado, fecha)
-POST /api/citas/              – Crear cita
-POST /api/citas/{id}/confirmar/   – Confirmar cita
-POST /api/citas/{id}/completar/   – Completar cita
-POST /api/citas/{id}/cancelar/    – Cancelar cita
-GET  /api/citas/{id}/qr/          – Obtener QR de cita
-GET  /api/disponibilidad/?fecha=&servicio_id=  – Slots disponibles
-GET  /api/stats/              – Estadísticas del dashboard
-GET  /api/reportes/mensuales/ – Datos para gráficos
-GET  /api/productos/          – Lista productos
-POST /api/ordenes/            – Crear orden
-POST /api/ordenes/{id}/confirmar_pago/ – Confirmar pago
-GET  /api/clientas/           – Lista clientas
-GET  /api/clientas/{id}/historial/ – Historial de clienta
-POST /api/seed/               – Cargar datos de ejemplo
+```bash
+backend/.venv/bin/python backend/manage.py create_superadmin --email you@example.com --first-name Nombre --last-name Apellido
 ```
 
-## Configuración de Pagos
+```bash
+backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+```
 
-### ATH Móvil
-El sistema genera un deep link `athm://pay?phone=7870000000&amount=X` que abre la app automáticamente.
+```bash
+npm --prefix frontend install && npm --prefix frontend run dev
+```
 
-### PayPal
-Redirige a `paypal.me/BeautySalonPR/X`. Para configurar tu enlace PayPal.me, ve a paypal.me y crea tu enlace personalizado.
+Tienda: http://localhost:3000 · Admin: http://localhost:3000/admin/login (el primer inicio pide enrolar MFA).
+Catálogo de ejemplo (solo DEBUG): `manage.py seed_dev_catalog`. Reservas vencidas: `manage.py expire_reservations` (programar cada 5 min).
 
-## Configuración de WhatsApp (Twilio)
+Docker (solo desarrollo, requiere Docker Desktop): `POSTGRES_PASSWORD=<local> docker compose up --build`.
 
-1. Crea una cuenta en [Twilio](https://twilio.com)
-2. Activa el sandbox de WhatsApp
-3. Agrega tus credenciales en el `.env`:
-   ```
-   TWILIO_ACCOUNT_SID=ACxxxxx
-   TWILIO_AUTH_TOKEN=xxxxx
-   TWILIO_WHATSAPP_FROM=whatsapp:+14155238886
-   ```
+## Verificación
+`./scripts/run_all_local_checks.sh` — lint, seguridad, auditoría de dependencias, pruebas backend con cobertura, build del frontend, escaneo de secretos (y E2E si `E2E_PASSWORD` está definido).
+
+## Documentación
+`docs/` — auditoría, eliminación, arquitectura, esquema, API, seguridad, Stripe, MFA, inventario, finanzas, pruebas, AWS, respaldos, certificación. Evidencia de ejecuciones en `evidence/`. Política de seguridad: `SECURITY.md`. Cambios: `CHANGELOG.md`.

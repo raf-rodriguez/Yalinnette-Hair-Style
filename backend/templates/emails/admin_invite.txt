@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+You're invited
+
+Hi {{ first_name }}, you have been given access to Yalinnette Beauty Admin. Set your password to begin; you will then be asked to set up multi-factor authentication.
+
+Set password: {{ link }}
+{% endautoescape %}

@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Refund processed
+
+A refund of {{ amount }} for order {{ order_number }} was processed. Depending on your bank it can take 5–10 business days to appear.
+
+View order: {{ frontend_url }}/orders/{{ order_id }}
+{% endautoescape %}

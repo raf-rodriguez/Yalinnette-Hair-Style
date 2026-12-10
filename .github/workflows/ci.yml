@@ -1,0 +1,140 @@
+# Yalinnette Beauty — CI. Builds and verifies only. There is NO automatic production deployment:
+# the "release-gate" job requires a manual approval in the protected "production" environment and deploys nothing by itself.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: yb_test, POSTGRES_USER: yb, POSTGRES_PASSWORD: ci-only-password }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U yb" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://yb:ci-only-password@localhost:5432/yb_test
+      DJANGO_SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz
+      FIELD_ENCRYPTION_KEY: MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements/*.txt }
+      - run: pip install -r requirements/dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Security lint (bandit)
+        run: bandit -q -r apps config -x '*/migrations/*'
+      - name: Dependency audit (pip-audit)
+        run: pip-audit -r requirements/base.txt
+      - name: Missing migrations
+        run: python manage.py makemigrations --check --dry-run
+        env: { DJANGO_SETTINGS_MODULE: config.settings.test }
+      - name: Tests + coverage
+        run: pytest tests/ -p no:logging --cov=apps --cov-report=term --cov-fail-under=80 --junitxml=junit.xml
+      - name: Production settings check
+        run: python manage.py check --deploy --fail-level ERROR
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_ALLOWED_HOSTS: yalinnettebeauty.com
+          AWS_STORAGE_BUCKET_NAME: ci-placeholder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: backend-junit, path: backend/junit.xml }
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+        env: { NEXT_TELEMETRY_DISABLED: "1" }
+
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: yb_e2e, POSTGRES_USER: yb, POSTGRES_PASSWORD: ci-only-password }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U yb" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://yb:ci-only-password@localhost:5432/yb_e2e
+      DJANGO_SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz
+      FIELD_ENCRYPTION_KEY: MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      E2E_PASSWORD: Ci-E2e-Only-Password-7!
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Start backend
+        working-directory: backend
+        run: |
+          pip install -r requirements/base.txt
+          python manage.py migrate --noinput && python manage.py createcachetable
+          python manage.py seed_dev_catalog && python manage.py create_e2e_users
+          python manage.py runserver 127.0.0.1:8000 &
+      - name: Build & start frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+          npm run build && (npm start &) && npx --yes wait-on http://localhost:3000/products http://127.0.0.1:8000/api/health/
+      - name: Playwright (functional + axe accessibility)
+        working-directory: frontend
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: "frontend/test-results\nevidence/frontend-e2e-junit.xml" }
+
+  docker-build:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t yalinnette-backend:ci backend
+      - run: docker build -t yalinnette-frontend:ci frontend
+      - name: SBOM (CycloneDX via Syft)
+        uses: anchore/sbom-action@v0
+        with: { image: "yalinnette-backend:ci", format: cyclonedx-json, output-file: sbom-backend.cdx.json }
+      - name: Image vulnerability scan (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with: { image-ref: "yalinnette-backend:ci", severity: "CRITICAL,HIGH", exit-code: "1", ignore-unfixed: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom-backend.cdx.json }
+
+  release-gate:
+    # Manual approval only. Configure required reviewers on the "production" environment in GitHub settings.
+    if: github.ref == 'refs/heads/main'
+    needs: [secrets-scan, e2e, docker-build]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Approved for release. Deployment is performed manually per docs/AWS_DEPLOYMENT_PLAN.md — nothing is deployed by CI."

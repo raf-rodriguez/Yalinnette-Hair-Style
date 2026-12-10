@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Sign-in help
+
+Someone tried to create a Yalinnette Beauty account with this email. You already have an account — if it was you, sign in or reset your password. If not, you can ignore this message.
+
+Sign in: {{ frontend_url }}/login
+{% endautoescape %}

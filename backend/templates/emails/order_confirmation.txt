@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Order {{ order_number }} received
+
+Thank you, {{ first_name }}! We received your order for {{ total }}. We will email you as soon as the payment is confirmed.
+
+View order: {{ frontend_url }}/orders/{{ order_id }}
+{% endautoescape %}

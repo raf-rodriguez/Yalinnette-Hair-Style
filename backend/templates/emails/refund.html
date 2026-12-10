@@ -1,0 +1,4 @@
+{% autoescape on %}<h1 style="font-family:Georgia,serif;font-weight:normal;color:#65483E;font-size:22px;margin:0 0 16px;">Reembolso procesado</h1>
+<p>Procesamos un reembolso de <strong>{{ amount }}</strong> por la orden {{ order_number }}. Según tu banco, puede tardar de 5 a 10 días laborables en reflejarse.</p>
+<p style="margin:28px 0;"><a href="{{ frontend_url }}/orders/{{ order_id }}" style="background:#65483E;color:#FFFFFF;text-decoration:none;padding:12px 24px;border-radius:8px;display:inline-block;">Ver orden</a></p>
+{% endautoescape %}

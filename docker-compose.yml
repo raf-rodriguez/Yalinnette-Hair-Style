@@ -1,0 +1,32 @@
+# Local development stack only. Not a production deployment. Secrets come from backend/.env (gitignored).
+name: yalinnette-beauty
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: yalinnette_beauty
+      POSTGRES_USER: yalinnette
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in your shell or .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yalinnette -d yalinnette_beauty"]
+      interval: 5s
+      retries: 10
+    ports: ["127.0.0.1:5432:5432"]
+  backend:
+    build: ./backend
+    env_file: backend/.env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DATABASE_URL: postgres://yalinnette:${POSTGRES_PASSWORD}@db:5432/yalinnette_beauty
+    command: sh -c "python manage.py migrate --noinput && python manage.py createcachetable && python manage.py runserver 0.0.0.0:8000"
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8000:8000"]
+  frontend:
+    build:
+      context: ./frontend
+      args: { BACKEND_URL: "http://backend:8000" }
+    depends_on: [backend]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pgdata:

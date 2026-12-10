@@ -1,0 +1,74 @@
+
+> yalinnette-beauty-frontend@2.0.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 55ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 731ms
+  Running TypeScript ...
+  Finished TypeScript in 1469ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/45) ...
+  Generating static pages using 7 workers (11/45) 
+  Generating static pages using 7 workers (22/45) 
+  Generating static pages using 7 workers (33/45) 
+✓ Generating static pages using 7 workers (45/45) in 412ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin/accept-invite
+├ ○ /admin/audit
+├ ○ /admin/categories
+├ ○ /admin/customers
+├ ƒ /admin/customers/[id]
+├ ○ /admin/dashboard
+├ ○ /admin/expenses
+├ ○ /admin/forgot-password
+├ ○ /admin/inventory
+├ ○ /admin/inventory/movements
+├ ○ /admin/login
+├ ○ /admin/orders
+├ ƒ /admin/orders/[id]
+├ ○ /admin/products
+├ ○ /admin/profile
+├ ○ /admin/reports
+├ ○ /admin/requests
+├ ○ /admin/reset-password
+├ ○ /admin/settings
+├ ○ /admin/settings/security
+├ ○ /admin/settings/users
+├ ○ /cart
+├ ○ /checkout
+├ ○ /contact
+├ ○ /cookies
+├ ○ /dashboard
+├ ○ /forgot-password
+├ ○ /icon.svg
+├ ○ /login
+├ ○ /orders
+├ ƒ /orders/[id]
+├ ○ /privacy
+├ ○ /products
+├ ƒ /products/[slug]
+├ ○ /profile
+├ ○ /register
+├ ○ /requests
+├ ○ /reset-password
+├ ○ /returns
+├ ○ /settings
+├ ○ /settings/addresses
+├ ○ /settings/payment-methods
+├ ○ /settings/security
+├ ○ /shipping
+├ ○ /terms
+└ ○ /verify-email
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

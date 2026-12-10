@@ -1,0 +1,8 @@
+{% autoescape off %}Yalinnette Beauty — Your Beauty. Your Essence.
+
+Security alert
+
+Hi {{ first_name }}, this security event occurred on your account: {{ event }} ({{ when }}). If this was not you, change your password and review your sessions.
+
+Review security: {{ frontend_url }}/settings/security
+{% endautoescape %}
