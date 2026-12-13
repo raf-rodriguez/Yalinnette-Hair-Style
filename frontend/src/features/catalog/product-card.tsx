@@ -22,7 +22,7 @@ export function AvailabilityBadge({ a }: { a: Availability }) {
 
 export function QuantityStepper({ value, max, onChange, disabled, label }: { value: number; max: number; onChange: (n: number) => void; disabled?: boolean; label: string }) {
   return (
-    <div className="inline-flex h-10 items-center rounded-lg border border-border" role="group" aria-label={label}>
+    <div className="inline-flex h-10 items-center rounded-lg border border-border bg-surface" role="group" aria-label={label}>
       <button type="button" className="flex size-10 items-center justify-center text-brown disabled:opacity-40" onClick={() => onChange(Math.max(1, value - 1))}
         disabled={disabled || value <= 1} aria-label="Reducir cantidad"><Minus className="size-4" /></button>
       <span className="w-8 text-center text-sm tabular-nums" aria-live="polite">{value}</span>
@@ -57,6 +57,13 @@ export function useBuyActions() {
   return { addToCart, requestProduct };
 }
 
+/** Moves the holographic reflection with the mouse. */
+function trackPointer(e: React.PointerEvent<HTMLElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--holo-x", `${((e.clientX - box.left) / box.width) * 100}%`);
+  e.currentTarget.style.setProperty("--holo-y", `${((e.clientY - box.top) / box.height) * 100}%`);
+}
+
 export function ProductCard({ p }: { p: P }) {
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
@@ -64,20 +71,24 @@ export function ProductCard({ p }: { p: P }) {
   const soldOut = p.availability === "out_of_stock";
   const unavailable = p.availability === "unavailable";
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-shadow hover:shadow-md">
+    <article className="holo-card group flex flex-col overflow-hidden rounded-2xl" onPointerMove={trackPointer}>
       <Link href={`/products/${p.slug}`} className="relative block aspect-square overflow-hidden bg-champagne">
         {p.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.image_url} alt={p.name} loading="lazy" className={cn("size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]", (soldOut || unavailable) && "img-soldout")} />
         ) : <span className="flex size-full items-center justify-center font-display text-5xl text-nude">Y</span>}
-        <span className="absolute left-3 top-3 rounded-full bg-white shadow-sm"><AvailabilityBadge a={p.availability} /></span>
+        {!soldOut && !unavailable && <span className="holo-foil" aria-hidden="true" />}
+        <span className="absolute left-3 top-3 inline-flex rounded-full bg-white"><AvailabilityBadge a={p.availability} /></span>
       </Link>
-      <div className="flex flex-1 flex-col gap-1 p-4">
+      {/* Split flat: solid blocks of colour with a slanted cut, no shadows or gradients on the text areas. */}
+      <div className="split-top relative -mt-6 flex flex-col gap-1 bg-surface px-4 pb-3 pt-8">
         <p className="text-xs uppercase tracking-wide text-goldink">{p.brand || p.category}</p>
         <h3 className="line-clamp-2 font-sans text-base font-medium text-dark"><Link href={`/products/${p.slug}`} className="hover:underline">{p.name}</Link></h3>
         <p className="text-xs text-muted">{p.category}</p>
-        <p className="mt-1 text-lg font-semibold text-brown">{money(p.price)}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+      </div>
+      <div className="flex flex-1 flex-col bg-champagne">
+        <p className="self-start rounded-br-2xl bg-brown px-4 py-1.5 text-lg font-semibold text-white">{money(p.price)}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-2 p-4 pt-3">
           {soldOut ? (
             <>
               <QuantityStepper value={1} max={1} onChange={() => undefined} disabled label={`Cantidad de ${p.name}`} />

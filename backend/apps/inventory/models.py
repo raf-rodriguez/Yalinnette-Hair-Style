@@ -34,6 +34,8 @@ class InventoryMovement(models.Model):
     class Type(models.TextChoices):
         PURCHASE_IN = "purchase_in", "Compra (entrada)"
         SALE_OUT = "sale_out", "Venta (salida)"
+        # Sold in the salon: lowers stock only. Online sales are SALE_OUT and carry an order.
+        SALE_IN_PERSON = "sale_in_person", "Venta en persona (salida)"
         RETURN_IN = "return_in", "Devolución de clienta (entrada)"
         DAMAGE_OUT = "damage_out", "Daño (salida)"
         LOSS_OUT = "loss_out", "Pérdida (salida)"
@@ -41,7 +43,7 @@ class InventoryMovement(models.Model):
         RESERVATION = "reservation", "Reserva"
         RESERVATION_RELEASE = "reservation_release", "Reserva liberada"
 
-    MANUAL_TYPES = {Type.PURCHASE_IN, Type.RETURN_IN, Type.DAMAGE_OUT, Type.LOSS_OUT, Type.ADJUSTMENT}
+    MANUAL_TYPES = {Type.PURCHASE_IN, Type.SALE_IN_PERSON, Type.RETURN_IN, Type.DAMAGE_OUT, Type.LOSS_OUT, Type.ADJUSTMENT}
 
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     product = models.ForeignKey("catalog.Product", on_delete=models.PROTECT, related_name="movements")

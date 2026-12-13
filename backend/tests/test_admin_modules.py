@@ -213,3 +213,15 @@ def test_business_day_is_puerto_rico_not_utc(settings):
     with mock.patch("django.utils.timezone.now", return_value=late_evening_pr.astimezone(ZoneInfo("UTC"))):
         assert timezone.localdate().isoformat() == "2026-12-08"
         assert parse_period({"period": "day"}).end_date.isoformat() == "2026-12-08"
+
+
+@pytest.mark.django_db
+def test_in_person_sale_lowers_stock_without_counting_as_online_sale(admin_client, product):
+    url = "/api/admin/inventory/movements/"
+    body = {"product_id": str(product.public_id), "type": "sale_in_person", "quantity": 3, "reason": "Venta en persona"}
+    assert admin_client.post(url, body).status_code == 201
+    product.inventory.refresh_from_db()
+    assert product.inventory.on_hand == 7
+    movement = product.movements.get(type="sale_in_person")
+    assert movement.quantity == -3 and movement.order is None
+    assert admin_client.post(url, {**body, "quantity": 8}).status_code == 409  # never below zero

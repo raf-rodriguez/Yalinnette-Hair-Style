@@ -11,7 +11,8 @@ import { api, ApiError, type Paginated } from "@/lib/api";
 import { toast } from "@/stores/ui";
 
 export const MOVEMENT_TYPES = [
-  { value: "purchase_in", label: "Compra (entrada)" }, { value: "return_in", label: "Devolución de clienta (entrada)" },
+  { value: "purchase_in", label: "Compra (entrada)" }, { value: "sale_in_person", label: "Venta en persona (salida)" },
+  { value: "return_in", label: "Devolución de clienta (entrada)" },
   { value: "damage_out", label: "Daño (salida)" }, { value: "loss_out", label: "Pérdida (salida)" }, { value: "adjustment", label: "Ajuste autorizado (±)" },
 ];
 type Prod = { id: string; name: string; sku: string; on_hand: number; available: number };
@@ -52,10 +53,12 @@ export function MovementDialog({ product, open, onClose, onSaved }: { product: P
         )}
         {p && <Alert>{p.name}: {p.on_hand} en existencia · {p.available} disponibles</Alert>}
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Tipo" htmlFor="mt"><Select id="mt" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{MOVEMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select></Field>
+          <Field label="Tipo" htmlFor="mt"><Select id="mt" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value,
+            reason: e.target.value === "sale_in_person" ? f.reason || "Venta en persona" : f.reason === "Venta en persona" ? "" : f.reason })}>{MOVEMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select></Field>
           <Field label={f.type === "adjustment" ? "Cambio (+/−)" : "Cantidad"} htmlFor="mq"><Input id="mq" type="number" required min={f.type === "adjustment" ? undefined : 1} value={f.quantity} onChange={(e) => setF({ ...f, quantity: e.target.value })} /></Field>
         </div>
         {f.type === "purchase_in" && <Field label="Costo unitario (actualiza el costo del producto)" htmlFor="mc"><Input id="mc" inputMode="decimal" value={f.unit_cost} onChange={(e) => setF({ ...f, unit_cost: e.target.value })} /></Field>}
+        {f.type === "sale_in_person" && <p className="text-sm text-muted">Descuenta las unidades. El dinero de esta venta no se suma a los reportes de ventas.</p>}
         <Field label="Motivo" htmlFor="mr"><Input id="mr" required maxLength={255} value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} /></Field>
         <Field label="Referencia (factura, orden de compra…)" htmlFor="mref"><Input id="mref" maxLength={80} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></Field>
         {p && qty !== 0 && !Number.isNaN(qty) && <p className="text-sm text-muted">Resultado: {p.on_hand} → <strong>{p.on_hand + delta}</strong> en existencia</p>}

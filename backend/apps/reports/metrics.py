@@ -236,7 +236,7 @@ def inventory_evolution(p: Period) -> list[dict]:
     from apps.inventory.models import Inventory
 
     current = Inventory.objects.aggregate(t=Coalesce(Sum("on_hand"), 0))["t"]
-    on_hand_types = ["purchase_in", "sale_out", "return_in", "damage_out", "loss_out", "adjustment"]
+    on_hand_types = ["purchase_in", "sale_out", "sale_in_person", "return_in", "damage_out", "loss_out", "adjustment"]
     after = InventoryMovement.objects.filter(type__in=on_hand_types, created_at__gte=p.end).aggregate(t=Coalesce(Sum("quantity"), 0))["t"]
     deltas = _series(InventoryMovement.objects.filter(type__in=on_hand_types, created_at__gte=p.start, created_at__lt=p.end),
                      p, "created_at", d=Sum("quantity"))

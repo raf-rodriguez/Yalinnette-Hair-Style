@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0
+
+### Añadido
+- Cantidad inicial al crear un producto.
+- Movimiento "Venta en persona".
+
+### Cambiado
+- Admin: perfil, configuración, seguridad y usuarios pasan al menú de la cuenta (arriba); Auditoría queda bajo Solicitudes; Cerrar sesión está solo en ese menú.
+- Inventario permite crear, editar y eliminar productos y categorías (Categorías ya no está en el menú).
+- La página Productos queda para publicar, bloquear, archivar y restaurar; crear y editar se hace en Inventario.
+- "Crear" producto pide la foto en el mismo formulario y lo publica en la tienda (ya no queda en borrador).
+- Tarjetas de producto de la tienda con estilo holográfico y diseño plano dividido.
+
 ## 2.1.1
 
 ### Corregido

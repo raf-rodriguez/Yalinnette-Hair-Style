@@ -1,5 +1,5 @@
 "use client";
-import { BarChart3, Boxes, ClipboardList, FileClock, FolderTree, LayoutDashboard, Package, Receipt, Settings, ShieldCheck, ShoppingBag, UserCog, UserRound, Users, Wallet } from "lucide-react";
+import { BarChart3, Boxes, ClipboardList, FileClock, LayoutDashboard, Package, Receipt, Settings, ShieldCheck, ShoppingBag, UserCog, UserRound, Users, Wallet } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -9,7 +9,6 @@ import { useSession } from "@/stores/session";
 
 const NAV: NavItem[] = [
   { href: "/admin/dashboard", label: "Panel principal", icon: LayoutDashboard },
-  { href: "/admin/categories", label: "Categorías", icon: FolderTree },
   { href: "/admin/products", label: "Productos", icon: Package },
   { href: "/admin/orders", label: "Órdenes", icon: ShoppingBag },
   { href: "/admin/inventory", label: "Inventario", icon: Boxes },
@@ -18,16 +17,13 @@ const NAV: NavItem[] = [
   { href: "/admin/expenses", label: "Gastos", icon: Wallet },
   { href: "/admin/customers", label: "Clientas", icon: Users },
   { href: "/admin/requests", label: "Solicitudes de productos", icon: Receipt },
-  { href: "/admin/profile", label: "Mi perfil", icon: UserRound, group: "account" },
-  { href: "/admin/settings", label: "Configuración", icon: Settings, group: "account" },
-  { href: "/admin/settings/security", label: "Seguridad y MFA / FIDO2", icon: ShieldCheck, group: "account" },
-  { href: "/admin/settings/users", label: "Usuarios y permisos", icon: UserCog, superOnly: true, group: "account" },
-  { href: "/admin/audit", label: "Auditoría", icon: FileClock, superOnly: true, group: "account" },
+  { href: "/admin/audit", label: "Auditoría", icon: FileClock, superOnly: true },
 ];
 const MENU: MenuLink[] = [
   { href: "/admin/profile", label: "Perfil", icon: UserRound },
   { href: "/admin/settings/security", label: "Seguridad y MFA", icon: ShieldCheck },
   { href: "/admin/settings", label: "Configuración de la tienda", icon: Settings },
+  { href: "/admin/settings/users", label: "Usuarios y permisos", icon: UserCog, superOnly: true },
 ];
 const LABELS: Record<string, string> = {
   dashboard: "Panel principal", orders: "Órdenes", products: "Productos", categories: "Categorías", inventory: "Inventario", movements: "Movimientos",

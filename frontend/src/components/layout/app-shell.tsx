@@ -13,7 +13,7 @@ import { useSession } from "@/stores/session";
 import { useUi } from "@/stores/ui";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; superOnly?: boolean; group?: "main" | "account"; locked?: boolean };
-export type MenuLink = { href: string; label: string; icon: LucideIcon };
+export type MenuLink = { href: string; label: string; icon: LucideIcon; superOnly?: boolean };
 
 export function Logo({ portal, compact }: { portal: "customer" | "admin"; compact?: boolean }) {
   return (
@@ -113,6 +113,7 @@ export function AppShell({ portal, nav, menu, labels, children }: {
     return (
       <nav aria-label={portal === "admin" ? "Administración" : "Principal"} className="flex flex-col gap-0.5 px-3 py-2">
         {main.map(nav)}
+        {/* The admin portal has no account section: those pages and sign-out live in the top-right menu. */}
         {account.length > 0 && (
           <>
             <hr className="my-1.5 border-border" />
@@ -185,7 +186,7 @@ export function AppShell({ portal, nav, menu, labels, children }: {
                     <DM.Content align="end" sideOffset={8} className="z-50 min-w-56 rounded-xl border border-border bg-surface p-1.5 shadow-lg">
                       <div className="px-3 py-2 text-xs text-muted">{user.email}</div>
                       <DM.Separator className="my-1 h-px bg-border" />
-                      {menu.map((m) => (
+                      {menu.filter((m) => !m.superOnly || user?.role === "SUPER_ADMIN").map((m) => (
                         <DM.Item key={m.href} asChild>
                           <Link href={m.href} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-dark outline-none data-[highlighted]:bg-champagne">
                             <m.icon className="size-4 text-goldink" aria-hidden />{m.label}

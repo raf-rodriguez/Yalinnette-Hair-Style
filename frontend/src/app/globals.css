@@ -80,6 +80,39 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.
 
 .img-soldout { filter: grayscale(100%); opacity: 0.75; }
 
+/* ─── Product card: holographic frame and foil, split-flat body ───────────── */
+@property --holo-angle { syntax: "<angle>"; inherits: false; initial-value: 135deg; }
+
+.holo-card {
+  --holo: #c9b6ff, #a8e2ff, #b9f5d8, #ffeeb0, #ffc2dc, #c9b6ff;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--holo-angle), var(--holo)) border-box;
+  transition: transform 0.25s ease;
+}
+.holo-card:hover, .holo-card:focus-within { transform: translateY(-4px); animation: holo-turn 4s linear infinite; }
+@keyframes holo-turn { to { --holo-angle: 495deg; } }
+
+/* Decorative only: sits over the photo, never over text, and lets clicks through. */
+.holo-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--holo-x, 50%) var(--holo-y, 30%), rgb(255 255 255 / 0.55), transparent 45%),
+    linear-gradient(115deg, transparent 15%, #ff9ccf 32%, #ffe98a 42%, #8ff0c4 52%, #8ecbff 62%, #c3a6ff 72%, transparent 88%);
+  background-size: 100% 100%, 260% 260%;
+  background-position: 0 0, var(--holo-x, 50%) var(--holo-y, 50%);
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+}
+.holo-card:hover .holo-foil { opacity: 1; }
+
+.split-top { clip-path: polygon(0 1.5rem, 100% 0, 100% 100%, 0 100%); }
+
 @media (prefers-reduced-motion: reduce) {
+  .holo-card:hover, .holo-card:focus-within { transform: none; animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

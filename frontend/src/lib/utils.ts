@@ -84,6 +84,7 @@ const LABELS_ES: Record<string, string> = {
   "fulfillment": "Entrega",
   "purchase_in": "Compra",
   "sale_out": "Venta",
+  "sale_in_person": "Venta en persona",
   "return_in": "Devolución",
   "damage_out": "Daño",
   "loss_out": "Pérdida",

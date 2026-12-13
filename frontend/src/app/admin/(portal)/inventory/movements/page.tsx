@@ -12,7 +12,7 @@ import { cn, dateTime, money, qs, titleCase } from "@/lib/utils";
 
 type Mv = { id: string; product_name: string; sku: string; type: string; quantity: number; on_hand_before: number; on_hand_after: number; reserved_before: number; reserved_after: number;
   unit_cost: string | null; reason: string; reference: string; order_number: string | null; created_by: string | null; created_at: string };
-const TYPES = ["purchase_in", "sale_out", "return_in", "damage_out", "loss_out", "adjustment", "reservation", "reservation_release"];
+const TYPES = ["purchase_in", "sale_out", "sale_in_person", "return_in", "damage_out", "loss_out", "adjustment", "reservation", "reservation_release"];
 
 export default function MovementsPage() {
   const [f, setF] = useState({ search: "", type: "", date_from: "", date_to: "", page: 1 });

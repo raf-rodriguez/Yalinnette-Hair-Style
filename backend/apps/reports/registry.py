@@ -165,7 +165,7 @@ def r_inv_in(p, f):
 
 @report("inventory_out", "Salidas de inventario", MOVE_FILTERS)
 def r_inv_out(p, f):
-    return _movement_report(p, f, ["sale_out", "damage_out", "loss_out"])
+    return _movement_report(p, f, ["sale_out", "sale_in_person", "damage_out", "loss_out"])
 
 
 def _stock_rows(f, predicate=None):
